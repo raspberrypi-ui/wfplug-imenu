@@ -110,13 +110,10 @@ static void show_icon (void)
 
 static void edit_item (GtkButton *, gpointer data)
 {
-    if (fork () == 0)
-    {
-        MenuCacheItem *item = (MenuCacheItem *) data;
+    MenuCacheItem *item = (MenuCacheItem *) data;
 
-        char *args[] = { "rpcc", "main_menu", "on_menu_edit", (char *) menu_cache_item_get_file_basename (item), NULL };
-        execvp ("rpcc", args);
-    }
+    char *args[] = { "rpcc", "main_menu", "on_menu_edit", (char *) menu_cache_item_get_file_basename (item), NULL };
+    g_spawn_async (NULL, args, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL);
     gtk_widget_destroy (dlg);
 }
 
